@@ -1,0 +1,58 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#FBFAF6"/>
+  <rect x="54" y="48" width="1172" height="624" rx="24" fill="#F6F1E8" stroke="#D8D4CC" stroke-width="2"/>
+  <rect x="96" y="98" width="500" height="524" rx="18" fill="#FFFFFF" stroke="#D8D4CC"/>
+  <rect x="632" y="98" width="552" height="164" rx="18" fill="#EAF3EE" stroke="#1C6B52" stroke-width="2"/>
+  <rect x="632" y="286" width="552" height="156" rx="18" fill="#FBF1E2" stroke="#AF7E2F" stroke-width="2"/>
+  <rect x="632" y="466" width="552" height="156" rx="18" fill="#F9ECEF" stroke="#A74F5E" stroke-width="2"/>
+
+  <text x="128" y="156" fill="#1F2933" font-family="'Georgia', 'Times New Roman', serif" font-size="34" font-weight="700">
+    Algebraic Geometry Notes
+  </text>
+  <text x="128" y="198" fill="#58707C" font-family="'Segoe UI', sans-serif" font-size="22">
+    Bilingual LaTeX template for polished mathematical writing
+  </text>
+
+  <rect x="128" y="238" width="436" height="2" fill="#D8D4CC"/>
+  <text x="128" y="288" fill="#1C6B52" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="700">
+    Definition
+  </text>
+  <text x="128" y="330" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="20">
+    Affine algebraic sets, ideals, and coordinate rings
+  </text>
+
+  <text x="128" y="404" fill="#AF7E2F" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="700">
+    Proposition
+  </text>
+  <text x="128" y="446" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="20">
+    Open sets D(f) and localization patterns are easy to present
+  </text>
+
+  <text x="128" y="520" fill="#A74F5E" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="700">
+    Example
+  </text>
+  <text x="128" y="562" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="20">
+    Curves, maps, and exercises stay visually separated
+  </text>
+
+  <text x="668" y="154" fill="#1C6B52" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="700">
+    中文 / English
+  </text>
+  <text x="668" y="198" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="18">
+    Two ready-to-use note templates with a shared style layer
+  </text>
+
+  <text x="668" y="340" fill="#AF7E2F" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="700">
+    README-ready
+  </text>
+  <text x="668" y="384" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="18">
+    Clean folder layout, compile commands, figure insertion examples
+  </text>
+
+  <text x="668" y="520" fill="#A74F5E" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="700">
+    GitHub-friendly
+  </text>
+  <text x="668" y="564" fill="#1F2933" font-family="'Segoe UI', sans-serif" font-size="18">
+    Use assets/ for screenshots and keep the repo easy to maintain
+  </text>
+</svg>

@@ -1,0 +1,107 @@
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+\input{ag-note-style.tex}
+
+\title{\textbf{代数几何笔记模板}}
+\author{你的名字}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\begin{idea}
+这份模板适合课程笔记、读书笔记、讨论班 handout 与报告草稿。推荐的写法是：先说明这一节要解决什么问题，再给出定义、命题、证明和例子，这样笔记会更接近一篇可以反复复用的文档，而不只是摘抄。
+\end{idea}
+
+\section{如何使用这份模板}
+
+\subsection{推荐结构}
+
+每一节通常可以按下面的顺序组织：
+\begin{itemize}
+  \item 先写背景与目标，告诉读者为什么需要这一节。
+  \item 再写定义，尽量让记号、对象和条件一次讲清。
+  \item 接着给出命题或定理，并在证明开头说明证明策略。
+  \item 最后用例子、练习和总结收束，让内容更容易复习。
+\end{itemize}
+
+如果你是在整理教材内容，建议每节都回答三个问题：这节引入了什么对象、证明了什么结论、下一节会怎么用它。
+
+\subsection{开场示例}
+
+设 $k$ 为代数闭域。为了把多项式方程的解集与交换代数中的理想联系起来，我们希望找到一种语言，既能记录几何对象，也能保留它背后的代数信息。
+
+\begin{definition}[仿射代数集]
+设 $I \subseteq k[x_1,\dots,x_n]$ 为一个理想。定义
+\[
+V(I) = \set{a \in \A^n_k : f(a)=0 \text{ 对所有 } f \in I}.
+\]
+满足上式的集合 $V(I)$ 称为由 $I$ 定义的仿射代数集。
+\end{definition}
+
+\begin{remark}
+定义后最好立刻补一句解释。例如这里真正重要的不是公式本身，而是“一个理想可以编码一个几何对象”这一点。
+\end{remark}
+
+\section{命题、证明与例子}
+
+\begin{proposition}
+设 $f,g \in A$，其中 $A$ 是交换环，则
+\[
+D(f) \cap D(g) = D(fg).
+\]
+\end{proposition}
+
+\begin{proof}
+按定义，
+\[
+D(f)=\set{\mathfrak p \in \Spec A : f \notin \mathfrak p},
+\quad
+D(g)=\set{\mathfrak p \in \Spec A : g \notin \mathfrak p}.
+\]
+由于素理想 $\mathfrak p$ 满足 $fg \notin \mathfrak p$ 当且仅当 $f \notin \mathfrak p$ 且 $g \notin \mathfrak p$，因此两边描述的是同一个集合，命题得证。
+\end{proof}
+
+\begin{example}
+在 $k[x,y]$ 中，理想 $\angles{y-x^2}$ 对应平面抛物线。这个例子展示了一个非常核心的观点：多项式关系可以直接转化为几何形状。
+\end{example}
+
+\begin{exercise}
+设 $A$ 为交换环，证明 $D(f) \subseteq D(g)$ 当且仅当 $\sqrt{\angles{g}} \subseteq \sqrt{\angles{f}}$。
+\end{exercise}
+
+\section{图片、截图与交叉引用}
+
+建议把截图、示意图和导出的图片统一放在 `assets/` 目录。这样 GitHub README 和 LaTeX 正文都可以使用同一套资源组织方式，后续维护更省事。
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{%
+    \parbox{0.84\textwidth}{%
+      \centering
+      \scriptsize
+      你可以把下面这段代码替换成自己的图片路径。\\[0.5em]
+      \texttt{\textbackslash begin\{figure\}[htbp]}\\
+      \texttt{\ \ \textbackslash centering}\\
+      \texttt{\ \ \textbackslash includegraphics[width=0.82\textbackslash textwidth]\{assets/your-screenshot.png\}}\\
+      \texttt{\ \ \textbackslash caption\{示例截图\}}\\
+      \texttt{\ \ \textbackslash label\{fig:example-screenshot\}}\\
+      \texttt{\textbackslash end\{figure\}}
+    }%
+  }
+  \caption{图片插入代码示意}
+  \label{fig:screenshot-template}
+\end{figure}
+
+如 \cref{fig:screenshot-template} 所示，插图时只要保证路径清晰、标题明确、标签稳定，后面写交叉引用就会很顺手。
+
+\begin{summarybox}
+\begin{itemize}
+  \item 先写本节目标，再进入正式定义与证明，笔记会清楚很多。
+  \item 定义后最好立刻补解释，命题前最好先说证明策略。
+  \item 图片资源建议统一放在 `assets/`，便于 README 与 PDF 共用。
+\end{itemize}
+\end{summarybox}
+
+\end{document}

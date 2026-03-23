@@ -1,0 +1,353 @@
+\usepackage[a4paper,margin=24mm,headheight=14pt,footskip=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,mathrsfs,bm}
+\usepackage{array,booktabs,graphicx}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{microtype}
+\usepackage{setspace}
+
+\graphicspath{{assets/}{figures/}{images/}}
+
+\IfFontExistsTF{TeX Gyre Pagella}{\setmainfont{TeX Gyre Pagella}}{}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{}
+\IfFontExistsTF{JetBrains Mono}
+  {\setmonofont{JetBrains Mono}}
+  {\IfFontExistsTF{Consolas}{\setmonofont{Consolas}}{}}
+\IfFontExistsTF{Source Han Serif SC}
+  {\setCJKmainfont[
+    BoldFont=Source Han Serif SC Bold
+  ]{Source Han Serif SC}}
+  {\IfFontExistsTF{SimSun}{
+    \setCJKmainfont[
+      BoldFont=SimHei,
+      ItalicFont=KaiTi
+    ]{SimSun}
+  }{}}
+\IfFontExistsTF{Source Han Sans SC}
+  {\setCJKsansfont[
+    BoldFont=Source Han Sans SC Bold
+  ]{Source Han Sans SC}}
+  {\IfFontExistsTF{Microsoft YaHei}{
+    \setCJKsansfont[
+      BoldFont=Microsoft YaHei Bold
+    ]{Microsoft YaHei}
+  }{}}
+
+\definecolor{paper}{HTML}{FBFAF6}
+\definecolor{ink}{HTML}{1F2933}
+\definecolor{forest}{HTML}{1C6B52}
+\definecolor{forestbg}{HTML}{EAF3EE}
+\definecolor{ocher}{HTML}{AF7E2F}
+\definecolor{ocherbg}{HTML}{FBF1E2}
+\definecolor{brick}{HTML}{A74F5E}
+\definecolor{brickbg}{HTML}{F9ECEF}
+\definecolor{slate}{HTML}{58707C}
+\definecolor{line}{HTML}{D8D4CC}
+\definecolor{linkblue}{HTML}{1D5C8A}
+
+\pagecolor{paper}
+\color{ink}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=brick,
+  citecolor=forest,
+  urlcolor=linkblue,
+  pdftitle={Algebraic Geometry Note Template},
+  pdfauthor={}
+}
+
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\numberwithin{equation}{section}
+\setlist[itemize]{topsep=3pt,itemsep=2pt,leftmargin=2em}
+\setlist[enumerate]{topsep=3pt,itemsep=2pt,leftmargin=2.2em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\nouppercase{\leftmark}}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}
+  {\thesection}
+  {0.75em}
+  {}
+\titleformat{\subsection}
+  {\large\bfseries\color{forest}}
+  {\thesubsection}
+  {0.65em}
+  {}
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{ocher}}
+  {\thesubsubsection}
+  {0.6em}
+  {}
+\titlespacing*{\section}{0pt}{1.8em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{0.8em}{0.3em}
+
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Pj}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cU}{\mathcal{U}}
+
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Proj}{Proj}
+\DeclareMathOperator{\Supp}{Supp}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\id}{id}
+
+\newcommand{\into}{\hookrightarrow}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\angles}[1]{\left\langle #1 \right\rangle}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\set}[1]{\left\{ #1 \right\}}
+
+\newcommand{\agTheoremName}{定理}
+\newcommand{\agPropositionName}{命题}
+\newcommand{\agLemmaName}{引理}
+\newcommand{\agCorollaryName}{推论}
+\newcommand{\agDefinitionName}{定义}
+\newcommand{\agExampleName}{例}
+\newcommand{\agExerciseName}{练习}
+\newcommand{\agRemarkName}{注记}
+\newcommand{\agIdeaTitle}{核心想法}
+\newcommand{\agSummaryTitle}{本节小结}
+\newcommand{\agProofName}{证明}
+
+\makeatletter
+\newcommand{\agsetlanguage}[1]{%
+  \def\ag@lang{#1}%
+  \ifstrequal{#1}{en}{%
+    \renewcommand{\agTheoremName}{Theorem}%
+    \renewcommand{\agPropositionName}{Proposition}%
+    \renewcommand{\agLemmaName}{Lemma}%
+    \renewcommand{\agCorollaryName}{Corollary}%
+    \renewcommand{\agDefinitionName}{Definition}%
+    \renewcommand{\agExampleName}{Example}%
+    \renewcommand{\agExerciseName}{Exercise}%
+    \renewcommand{\agRemarkName}{Remark}%
+    \renewcommand{\agIdeaTitle}{Key Idea}%
+    \renewcommand{\agSummaryTitle}{Section Summary}%
+    \renewcommand{\agProofName}{Proof}%
+    \renewcommand{\contentsname}{Contents}%
+    \renewcommand{\figurename}{Figure}%
+    \renewcommand{\tablename}{Table}%
+  }{%
+    \renewcommand{\agTheoremName}{定理}%
+    \renewcommand{\agPropositionName}{命题}%
+    \renewcommand{\agLemmaName}{引理}%
+    \renewcommand{\agCorollaryName}{推论}%
+    \renewcommand{\agDefinitionName}{定义}%
+    \renewcommand{\agExampleName}{例}%
+    \renewcommand{\agExerciseName}{练习}%
+    \renewcommand{\agRemarkName}{注记}%
+    \renewcommand{\agIdeaTitle}{核心想法}%
+    \renewcommand{\agSummaryTitle}{本节小结}%
+    \renewcommand{\agProofName}{证明}%
+    \renewcommand{\contentsname}{目录}%
+    \renewcommand{\figurename}{图}%
+    \renewcommand{\tablename}{表}%
+  }%
+  \renewcommand{\proofname}{\agProofName}%
+}
+\makeatother
+
+\agsetlanguage{zh}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{\agTheoremName}[section]
+\newtheorem{proposition}[theorem]{\agPropositionName}
+\newtheorem{lemma}[theorem]{\agLemmaName}
+\newtheorem{corollary}[theorem]{\agCorollaryName}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{\agDefinitionName}
+\newtheorem{example}[theorem]{\agExampleName}
+\newtheorem{exercise}[theorem]{\agExerciseName}
+\newtheorem{remark}[theorem]{\agRemarkName}
+
+\tcolorboxenvironment{theorem}{
+  enhanced jigsaw,
+  breakable,
+  colback=ocherbg,
+  colframe=ocher,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{ocher},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{proposition}{
+  enhanced jigsaw,
+  breakable,
+  colback=ocherbg,
+  colframe=ocher,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{ocher},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{lemma}{
+  enhanced jigsaw,
+  breakable,
+  colback=ocherbg,
+  colframe=ocher,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{ocher},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{corollary}{
+  enhanced jigsaw,
+  breakable,
+  colback=ocherbg,
+  colframe=ocher,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{ocher},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{definition}{
+  enhanced jigsaw,
+  breakable,
+  colback=forestbg,
+  colframe=forest,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{forest},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{example}{
+  enhanced jigsaw,
+  breakable,
+  colback=brickbg,
+  colframe=brick,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{brick},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{exercise}{
+  enhanced jigsaw,
+  breakable,
+  colback=paper,
+  colframe=slate,
+  boxrule=0.75pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{slate},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\tcolorboxenvironment{remark}{
+  enhanced jigsaw,
+  breakable,
+  colback=paper,
+  colframe=line,
+  boxrule=0.6pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1mm,
+  bottom=1mm,
+  borderline west={1.2mm}{0pt}{slate},
+  before skip=10pt,
+  after skip=10pt
+}
+
+\newtcolorbox{idea}[1][]{
+  enhanced,
+  breakable,
+  colback=paper,
+  colframe=forest,
+  boxrule=0.7pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1.3mm,
+  bottom=1.3mm,
+  title={\agIdeaTitle},
+  fonttitle=\bfseries,
+  #1
+}
+
+\newtcolorbox{summarybox}[1][]{
+  enhanced,
+  breakable,
+  colback=paper,
+  colframe=brick,
+  boxrule=0.7pt,
+  arc=1.5mm,
+  left=2mm,
+  right=2mm,
+  top=1.3mm,
+  bottom=1.3mm,
+  title={\agSummaryTitle},
+  fonttitle=\bfseries,
+  #1
+}
+
+\renewcommand{\qedsymbol}{\(\blacksquare\)}

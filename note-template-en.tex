@@ -1,0 +1,108 @@
+\documentclass[11pt,a4paper,fontset=windows]{ctexart}
+\input{ag-note-style.tex}
+\agsetlanguage{en}
+
+\title{\textbf{Algebraic Geometry Notes Template}}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\begin{idea}
+This template is intended for lecture notes, reading notes, seminar handouts, and draft write-ups. A good note usually starts with the question of the section, then moves to definitions, statements, proofs, and examples. That structure makes the document reusable instead of looking like raw transcription.
+\end{idea}
+
+\section{How to Use This Template}
+
+\subsection{Suggested Structure}
+
+For a typical section, the following order works well:
+\begin{itemize}
+  \item start with context and the goal of the section;
+  \item introduce the main objects and notation carefully;
+  \item state the main proposition or theorem and explain the proof strategy first;
+  \item close with an example, an exercise, and a short summary.
+\end{itemize}
+
+If you are rewriting material from a textbook, a useful checklist is: what is the new object, what is the main result, and why will the next section need it?
+
+\subsection{Opening Example}
+
+Let $k$ be an algebraically closed field. In order to connect solution sets of polynomial equations with ideals in commutative algebra, we need a language that keeps both the geometric and algebraic sides visible at the same time.
+
+\begin{definition}[Affine algebraic set]
+Let $I \subseteq k[x_1,\dots,x_n]$ be an ideal. Define
+\[
+V(I) = \set{a \in \A^n_k : f(a)=0 \text{ for all } f \in I}.
+\]
+The subset $V(I)$ is called the affine algebraic set defined by $I$.
+\end{definition}
+
+\begin{remark}
+After a formal definition, it is usually worth adding one sentence on motivation. Here the important point is that an ideal can encode a geometric object.
+\end{remark}
+
+\section{Statements, Proofs, and Examples}
+
+\begin{proposition}
+Let $A$ be a commutative ring and let $f,g \in A$. Then
+\[
+D(f) \cap D(g) = D(fg).
+\]
+\end{proposition}
+
+\begin{proof}
+By definition,
+\[
+D(f)=\set{\mathfrak p \in \Spec A : f \notin \mathfrak p},
+\quad
+D(g)=\set{\mathfrak p \in \Spec A : g \notin \mathfrak p}.
+\]
+For a prime ideal $\mathfrak p$, the condition $fg \notin \mathfrak p$ is equivalent to requiring both $f \notin \mathfrak p$ and $g \notin \mathfrak p$. Hence both sides describe the same subset of $\Spec A$.
+\end{proof}
+
+\begin{example}
+Inside $k[x,y]$, the ideal $\angles{y-x^2}$ defines a parabola. This is a compact example of the guiding principle that algebraic relations turn into geometry.
+\end{example}
+
+\begin{exercise}
+Let $A$ be a commutative ring. Show that $D(f) \subseteq D(g)$ if and only if $\sqrt{\angles{g}} \subseteq \sqrt{\angles{f}}$.
+\end{exercise}
+
+\section{Figures, Screenshots, and References}
+
+Keep screenshots, exported figures, and diagrams inside the `assets/` directory. This keeps the GitHub README and the PDF notes aligned around the same file layout.
+
+\begin{figure}[htbp]
+  \centering
+  \fbox{%
+    \parbox{0.84\textwidth}{%
+      \centering
+      \scriptsize
+      Replace the path below with your own image file.\\[0.5em]
+      \texttt{\textbackslash begin\{figure\}[htbp]}\\
+      \texttt{\ \ \textbackslash centering}\\
+      \texttt{\ \ \textbackslash includegraphics[width=0.82\textbackslash textwidth]\{assets/your-screenshot.png\}}\\
+      \texttt{\ \ \textbackslash caption\{Example screenshot\}}\\
+      \texttt{\ \ \textbackslash label\{fig:example-screenshot\}}\\
+      \texttt{\textbackslash end\{figure\}}
+    }%
+  }
+  \caption{A minimal figure insertion pattern}
+  \label{fig:screenshot-template}
+\end{figure}
+
+As shown in \cref{fig:screenshot-template}, the combination of a clear path, a short caption, and a stable label is usually enough for clean figure management.
+
+\begin{summarybox}
+\begin{itemize}
+  \item Start with the purpose of the section before giving definitions and proofs.
+  \item Add a line of explanation after formal statements whenever motivation matters.
+  \item Put image assets in `assets/` so the repository stays predictable.
+\end{itemize}
+\end{summarybox}
+
+\end{document}
